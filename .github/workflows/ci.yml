@@ -94,19 +94,7 @@ jobs:
         uses: flox/install-flox-action@c94e7e1ab56ae14fe98bae4fd84384fd135f0c2a # main
 
 
-      - name: "Get FloxHub token"
-        run: |
-          export FLOX_FLOXHUB_TOKEN=$(
-            curl --request POST \
-              --url https://auth.flox.dev/oauth/token \
-              --header 'content-type: application/x-www-form-urlencoded' \
-              --data "client_id=${{ secrets.MANAGED_FLOXENVS_AUTH0_CLIENT_ID }}" \
-              --data "audience=https://hub.flox.dev/api" \
-              --data "grant_type=client_credentials" \
-              --data "client_secret=${{ secrets.MANAGED_FLOXENVS_AUTH0_CLIENT_SECRET }}" \
-                | jq .access_token -r)
-          flox auth status
-          echo "FLOX_FLOXHUB_TOKEN=$FLOX_FLOXHUB_TOKEN" >> $GITHUB_ENV
-
       - name: "Build & Publish"
+        env:
+          FLOX_FLOXHUB_TOKEN: "${{ secrets.FLOX_FLOXHUB_TOKEN }}"
         run: "flox publish --org flox spdx-to-mermaid"
