@@ -96,5 +96,5 @@ jobs:
 
       - name: "Build & Publish"
         env:
-          FLOX_FLOXHUB_TOKEN: "${{ secrets.MANAGED_SPDX_VISUALIZER_FLOXHUB_TOKEN }}"
+          FLOX_FLOXHUB_TOKEN: "${{ secrets.MANAGED_FLOX_FLOXHUB_TOKEN }}"
         run: "flox publish --org flox spdx-to-mermaid"
