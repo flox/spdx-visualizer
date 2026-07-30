@@ -80,7 +80,7 @@ jobs:
 
     runs-on: "${{ matrix.os }}"
 
-    if: ${{ github.event_name == 'push' && github.ref_name == 'main' && needs.check-changes.outputs.code-changed == 'true' }}
+    if: ${{ (github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref_name == 'main')) && needs.check-changes.outputs.code-changed == 'true' }}
 
     steps:
       - name: "Checkout"
