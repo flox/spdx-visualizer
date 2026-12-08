@@ -95,7 +95,8 @@ command = """
   # Change to package directory
   cd package
 
-  # Build the Python package using uv
+  # Build the Python package using uv (clear stale wheels from earlier versions)
+  rm -rf dist
   uv build --out-dir dist
 
   # Create output directories
